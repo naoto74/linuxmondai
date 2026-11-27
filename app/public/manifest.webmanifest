@@ -1,0 +1,10 @@
+{
+  "name": "Linux Cards — コマンド学習",
+  "short_name": "Linux Cards",
+  "description": "FSRS-7でLinuxコマンドを学ぶオフライン対応フラッシュカード",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101515",
+  "theme_color": "#101515",
+  "lang": "ja"
+}

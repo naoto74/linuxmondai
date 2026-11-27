@@ -70,7 +70,7 @@ export default function App() {
   const doExport = async () => { const data = await exportData(); const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `linux-study-${todayKey()}.json`; a.click(); URL.revokeObjectURL(a.href); setNotice('バックアップを保存しました') }
   const doImport = async (file?: File) => { if (!file) return; try { await importData(JSON.parse(await file.text())); await refresh(); setNotice('学習データを復元しました') } catch (e) { setNotice(e instanceof Error ? e.message : 'インポートに失敗しました') } }
   const doReset = async () => { if (window.confirm('学習履歴とFSRSの復習状態をすべて削除します。この操作は取り消せません。')) { await resetData(); await refresh(); setNotice('学習データを初期化しました') } }
-  const matchingCards = cards.filter((card) => (filter === 'すべて' || card.category === filter) && (!query || `${card.question} ${card.answer} ${card.category} ${card.subcategory}`.toLowerCase().includes(query.toLowerCase())))
+  const matchingCards = cards.filter((card) => (filter === 'すべて' || card.category === filter) && (!query || `${card.question} ${card.answer} ${card.category} ${card.subcategory} ${card.tags.join(' ')}`.toLowerCase().includes(query.toLowerCase())))
   const lastDays = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6-i)); const key = d.toLocaleDateString('sv-SE'); return { day: `${d.getMonth()+1}/${d.getDate()}`, count: reviews.filter((r) => localDay(r.reviewedAt) === key).length } })
   const current = queue[position]
   if (!ready) return <div className="loading"><Terminal /> 起動しています...</div>
